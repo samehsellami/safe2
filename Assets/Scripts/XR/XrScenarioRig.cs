@@ -91,7 +91,8 @@ namespace SafeGestures.XR
                 return;
             }
             var c = FindAnyObjectByType<ScenarioController>();
-            if (c == null || c.GetComponent<XrScenarioRig>() != null) return;
+            if (c == null) { Debug.LogError("[SafeGestures XR] S03 : ScenarioController introuvable."); return; }
+            if (c.GetComponent<XrScenarioRig>() != null) return;
             c.gameObject.AddComponent<XrScenarioRig>().Build(config);
         }
 
@@ -109,7 +110,7 @@ namespace SafeGestures.XR
             // 1. Rig XR à la place du joueur FPS.
             Vector3 spawn = player ? player.transform.position : Vector3.zero;
             Quaternion yaw = player ? Quaternion.Euler(0f, player.transform.eulerAngles.y, 0f) : Quaternion.identity;
-            var originGo = Instantiate(config.xrOrigin, new Vector3(spawn.x, 0f, spawn.z), yaw);
+            var originGo = XrEventSystemGuard.CreateOrigin(config.xrOrigin, new Vector3(spawn.x, 0f, spawn.z), yaw);
             originGo.name = "XR Origin (SafeGestures)";
             origin = originGo.GetComponentInChildren<XROrigin>();
             xrCamera = origin != null && origin.Camera != null ? origin.Camera : originGo.GetComponentInChildren<Camera>();
@@ -145,11 +146,12 @@ namespace SafeGestures.XR
             {
                 var decor = GameObject.Find("Gel_Hydroalcoolique");
                 if (decor) HideDecor(decor);
-                Vector3 spot = new Vector3(spawn.x, 0f, spawn.z) + yaw * new Vector3(0.65f, 0f, 0.95f);
+                Vector3 spot = new Vector3(spawn.x, 0f, spawn.z) + yaw * new Vector3(0.28f, 0f, 0.72f);
                 spot.y = FloorHeight(spot, 0f);
                 disinfection = gameObject.AddComponent<XrHandDisinfection>();
                 disinfection.Build(origin, config, spot, yaw);
             }
+            else Debug.LogError("[SafeGestures XR] S03 : XROrigin introuvable, station non créée.");
             if (hud != null && hud.Root != null) hud.Root.style.display = UnityEngine.UIElements.DisplayStyle.None;
 
             // 4. Panneau de consigne + écran du téléphone.

@@ -64,7 +64,7 @@ namespace SafeGestures.XR
         private void Build(XrRigConfig config)
         {
             GuidePrefs.XrActive = true;
-            var originGo = Instantiate(config.xrOrigin, Vector3.zero, Quaternion.identity);
+            var originGo = XrEventSystemGuard.CreateOrigin(config.xrOrigin, Vector3.zero, Quaternion.identity);
             originGo.name = "XR Origin (SafeGestures)";
             var origin = originGo.GetComponentInChildren<XROrigin>();
             xrCamera = origin != null && origin.Camera != null ? origin.Camera : originGo.GetComponentInChildren<Camera>();
