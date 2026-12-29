@@ -67,14 +67,19 @@ namespace SafeGestures.UI
         public string CurrentHint => hint;
 
         /// <summary>Valide une tâche complémentaire (dae, heure, porte, gel) depuis une autre interaction (saisie XR…).</summary>
-        public void CompleteTask(string id)
+        public void CompleteTask(string id) => TryCompleteTask(id);
+
+        public bool TryCompleteTask(string id)
         {
             var ctx = controller != null ? controller.Context : null;
-            if (ctx == null || controller.Runner == null) return;
+            if (ctx == null || controller.Runner == null) return false;
             int phase = controller.Runner.PhaseIndex;
             var task = tasks.Find(t => t.id == id);
-            if (task == null || task.done || phase < task.fromPhase || phase > task.toPhase) return;
+            if (task == null) return false;
+            if (task.done) return true;
+            if (phase < task.fromPhase || phase > task.toPhase) return false;
             Complete(ctx, task, phase);
+            return true;
         }
 
         private void Awake() => Instance = this;
@@ -94,7 +99,7 @@ namespace SafeGestures.UI
             if (hud != null) hud.SetCompact(GuidePrefs.Guided);
             // Mode guidé : le panneau 3D au-dessus de la victime (vu de dessous, illisible) est masqué ; tout passe par la bulle.
             var world = FindAnyObjectByType<WorldSpaceCanvasController>();
-            if (world != null && GuidePrefs.Guided) world.gameObject.SetActive(false);
+            if (world != null && (GuidePrefs.Guided || GuidePrefs.XrActive)) world.gameObject.SetActive(false);
             foreach (var z in FindObjectsByType<InteractionZone>())
                 if (z.Type == ZoneType.Witness) witnessZone = z;
 
@@ -104,8 +109,12 @@ namespace SafeGestures.UI
                 "Regardez l'horloge sur le mur de l'entrée et cliquez dessus pour noter l'heure de l'expulsion.");
             Add("porte", "Accueillir les secours à la porte", null, null, 4, 5,
                 "Quand la respiration est vérifiée, allez à la porte pour accueillir les secours.", byProximity: true);
-            Add("gel", "Se désinfecter les mains après l'intervention", "Gel_Hydroalcoolique", "Se désinfecter les mains", 4, 5,
-                "Pour finir, désinfectez-vous les mains au distributeur de gel près de la porte.");
+            if (GuidePrefs.XrActive)
+                Add("gel", "Se désinfecter les mains", "XR_Gel", "Se désinfecter les mains", 0, 5,
+                    "Prenez le flacon. Présentez votre paume libre sous la pompe, versez le gel, reposez le flacon, puis frottez vos deux mains.");
+            else
+                Add("gel", "Se désinfecter les mains après l'intervention", "Gel_Hydroalcoolique", "Se désinfecter les mains", 4, 5,
+                    "Pour finir, désinfectez-vous les mains au distributeur de gel près de la porte.");
 
             var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             go.name = "Guide_Fleche";
@@ -124,9 +133,15 @@ namespace SafeGestures.UI
             if (objectName != null)
             {
                 var go = GameObject.Find(objectName);
-                if (go == null) return; // décor absent (ancienne génération) : tâche ignorée
-                if (go.GetComponent<Collider>() == null) go.AddComponent<BoxCollider>();
-                task.target = go.transform;
+                if (go == null)
+                {
+                    if (id != "gel" || !GuidePrefs.XrActive) return;
+                }
+                else
+                {
+                    if (go.GetComponent<Collider>() == null) go.AddComponent<BoxCollider>();
+                    task.target = go.transform;
+                }
             }
             tasks.Add(task);
         }
@@ -153,7 +168,7 @@ namespace SafeGestures.UI
             if (GuidePrefs.Guided) MainHint(ctx, phase, out newHint, out newVoice);
             else newHint = newVoice = null; // mode évaluation : pas de consigne pas à pas
             ExtraTasks(ctx, phase, ref newHint, ref newVoice);
-            if (!GuidePrefs.Guided) markerTarget = null;
+            if (!GuidePrefs.Guided || GuidePrefs.XrActive) markerTarget = null;
 
             if (newHint != hint)
             {
@@ -247,12 +262,6 @@ namespace SafeGestures.UI
                         if (aimed == ZoneType.Back) Say(out text, out voice, "[Clic gauche ferme] Claque entre les omoplates " + n, "Une claque ferme entre les omoplates.");
                         else { Say(out text, out voice, "Visez le HAUT DU DOS (flèche jaune), entre les omoplates " + n, "Visez le haut du dos, entre les omoplates."); Mark(ctx, ZoneType.Back, head); }
                     }
-                    else if (false)
-                    {
-                        string n = ctx.Thrusts.MaxPerSeries == 1 ? string.Empty : $"({ctx.Thrusts.SeriesCount}/{ctx.Thrusts.MaxPerSeries})";
-                        if (aimed == ZoneType.Abdomen) Say(out text, out voice, "[Clic gauche maintenu puis relâché] Compression vers vous et vers le haut " + n, "Compression vers vous et vers le haut, puis relâchez.");
-                        else { Say(out text, out voice, (ctx.BackBlows.MaxPerSeries == 1 ? "Claque faite" : GestureText.Blows(ctx.BackBlows.MaxPerSeries) + " faites") + " : visez le VENTRE (flèche jaune), au-dessus du nombril " + n, "Maintenant, visez le ventre au-dessus du nombril."); Mark(ctx, ZoneType.Abdomen, head); }
-                    }
                     break;
 
                 case 3: // Alerte
@@ -327,6 +336,7 @@ namespace SafeGestures.UI
                     continue;
                 }
 
+                if (GuidePrefs.XrActive && task.id == "gel") continue; // validation uniquement par le geste physique
                 if (task.target == null) continue;
                 bool aimedAtIt = aimedObject != null && (aimedObject == task.target || aimedObject.IsChildOf(task.target));
                 if (aimedAtIt)
@@ -376,7 +386,7 @@ namespace SafeGestures.UI
 
         private void OnGUI()
         {
-            if (controller == null) return;
+            if (controller == null || GuidePrefs.XrActive) return;
             EnsureStyles();
             if (controller.BriefingOpen)
             {

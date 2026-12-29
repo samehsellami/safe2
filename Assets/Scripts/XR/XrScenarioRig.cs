@@ -52,7 +52,8 @@ namespace SafeGestures.XR
         private XRSocketInteractor daeSocket;
         private bool carryingDae;
         private bool uiConsumed;
-        private Transform phoneScreen;
+        private Transform phoneScreen, physicalPhone;
+        private XrHandDisinfection disinfection;
         private Material highlightMat, anchorMat;
         private InputAction buttonA, buttonB, buttonStick, pressAny, buttonTalk, buttonPause;
         private int voiceIndex;
@@ -80,8 +81,10 @@ namespace SafeGestures.XR
         private static void TryCreate()
         {
             if (SceneManager.GetActiveScene().name != SceneNames.Scenario) return;
-            if (!GuidePrefs.XrMode && !UnityEngine.XR.XRSettings.isDeviceActive) return;
             var config = Resources.Load<XrRigConfig>(XrRigConfig.ResourcePath);
+            // En ouvrant directement S03 dans l'éditeur, le simulateur VR est prêt sans configuration manuelle.
+            bool preview = Application.isEditor && config != null && config.previewScenarioInEditor;
+            if (!GuidePrefs.XrMode && !UnityEngine.XR.XRSettings.isDeviceActive && !preview) return;
             if (config == null || config.xrOrigin == null)
             {
                 Debug.LogError("[SafeGestures XR] Mode XR demandé mais non configuré : lancez SafeGestures > 6. Configurer le mode XR (après avoir importé les échantillons XR Interaction Toolkit).");
@@ -138,13 +141,22 @@ namespace SafeGestures.XR
 
             // 3. Objets à saisir ou à pointer.
             BuildGrabbables();
+            if (origin != null)
+            {
+                var decor = GameObject.Find("Gel_Hydroalcoolique");
+                if (decor) HideDecor(decor);
+                Vector3 spot = new Vector3(spawn.x, 0f, spawn.z) + yaw * new Vector3(0.65f, 0f, 0.95f);
+                spot.y = FloorHeight(spot, 0f);
+                disinfection = gameObject.AddComponent<XrHandDisinfection>();
+                disinfection.Build(origin, config, spot, yaw);
+            }
+            if (hud != null && hud.Root != null) hud.Root.style.display = UnityEngine.UIElements.DisplayStyle.None;
 
             // 4. Panneau de consigne + écran du téléphone.
             BuildPanel();
             BuildPhoneScreen(originGo.transform);
 
-            // 5. XR UI : tablette d'aide à côté du point de départ.
-            BuildTablet(new Vector3(spawn.x, 0f, spawn.z), yaw);
+            // Pas de tablette d'aide ni de HUD pendant les gestes physiques.
 
             // 5. Boutons A / B des manettes (droite et gauche).
             buttonA = new InputAction("XR_A", InputActionType.Button);
@@ -257,17 +269,6 @@ namespace SafeGestures.XR
                 TryBuildDaeSocket();
             }
 
-            // Flacon de gel : le saisir, puis le reposer à sa place (socle à son emplacement d'origine).
-            var gelDecor = GameObject.Find("Gel_Hydroalcoolique");
-            GameObject gel = gelDecor ? MovableGel(gelDecor) : null;
-            if (gel)
-            {
-                Vector3 home = gel.transform.position;
-                Quaternion homeRot = gel.transform.rotation;
-                var gelGrab = XrInteractions.Grabbable(gel, () => ScenarioGuide.Instance?.CompleteTask("gel"), throwable: true);
-                XrInteractions.Socket("XR_Socle_Gel", null, home, homeRot, gelGrab, 0.18f, onPlaced: () => Pulse(0.3f, 0.1f), startFilled: true);
-            }
-
             // Horloge : à pointer (rayon + gâchette) pour noter l'heure.
             var clock = GameObject.Find("Horloge");
             if (clock)
@@ -286,11 +287,11 @@ namespace SafeGestures.XR
             stand.transform.position = new Vector3(basePos.x, 0.45f, basePos.z);
             stand.transform.localScale = new Vector3(0.35f, 0.45f, 0.35f);
             stand.GetComponent<Renderer>().sharedMaterial = Unlit(new Color(0.75f, 0.6f, 0.45f));
-            var phone = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            phone.name = "XR_Telephone";
+            var phone = new GameObject("XR_Telephone");
             phone.transform.position = new Vector3(basePos.x, 0.93f, basePos.z);
-            phone.transform.localScale = new Vector3(0.075f, 0.012f, 0.15f);
-            phone.GetComponent<Renderer>().sharedMaterial = Unlit(new Color(0.08f, 0.08f, 0.1f));
+            Box("Boitier", phone.transform, Vector3.zero, new Vector3(0.075f, 0.012f, 0.15f), new Color(0.08f, 0.08f, 0.1f));
+            phone.AddComponent<BoxCollider>().size = new Vector3(0.075f, 0.012f, 0.15f);
+            physicalPhone = phone.transform;
             var phoneGrab = XrInteractions.Grabbable(phone, () => { if (alert == null || !alert.IsVisible) router?.InjectAlert(); });
             XrInteractions.Socket("XR_Socle_Telephone", "Téléphone", new Vector3(basePos.x, 0.915f, basePos.z), Quaternion.identity,
                 phoneGrab, 0.16f, onPlaced: () => Pulse(0.3f, 0.1f), startFilled: true);
@@ -405,25 +406,6 @@ namespace SafeGestures.XR
             return root;
         }
 
-        /// <summary>Flacon de gel mobile à l'emplacement de celui du décor.</summary>
-        private GameObject MovableGel(GameObject decor)
-        {
-            var b = DecorBounds(decor);
-            HideDecor(decor);
-            var root = new GameObject("XR_Gel");
-            root.transform.position = b.center;
-            var body = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            body.name = "Flacon";
-            Destroy(body.GetComponent<Collider>());
-            body.transform.SetParent(root.transform, false);
-            body.transform.localScale = new Vector3(0.07f, 0.08f, 0.07f);
-            body.GetComponent<Renderer>().sharedMaterial = Unlit(new Color(0.75f, 0.9f, 0.95f));
-            Box("Bouchon", root.transform, new Vector3(0f, 0.095f, 0f), new Vector3(0.035f, 0.03f, 0.035f), new Color(0.1f, 0.62f, 0.32f));
-            var col = root.AddComponent<BoxCollider>();
-            col.size = new Vector3(0.12f, 0.24f, 0.12f);
-            return root;
-        }
-
         /// <summary>Petite vibration des deux manettes (objet posé, bouton validé).</summary>
         private static void Pulse(float amplitude, float duration)
         {
@@ -535,15 +517,15 @@ namespace SafeGestures.XR
         private void BuildPhoneScreen(Transform originRoot)
         {
             var tex = alert != null ? alert.PhoneTexture : null;
-            if (tex == null) return;
+            if (tex == null || physicalPhone == null) return;
             var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
             quad.name = "XR_EcranTelephone";
             Destroy(quad.GetComponent<Collider>());
-            // Écran du téléphone fixé dans le champ de vision (en bas à droite) : toujours lisible pendant l'appel.
-            quad.transform.SetParent(xrCamera ? xrCamera.transform : originRoot, false);
-            quad.transform.localPosition = new Vector3(0.19f, -0.053f, 0.45f); // près des yeux : jamais caché par la victime
-            quad.transform.localRotation = Quaternion.Euler(0f, 15f, 0f);
-            quad.transform.localScale = new Vector3(0.106f, 0.212f, 1f);
+            // L'écran appartient au téléphone réellement saisi, pas à la caméra.
+            quad.transform.SetParent(physicalPhone, false);
+            quad.transform.localPosition = new Vector3(0f, 0.007f, 0f);
+            quad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            quad.transform.localScale = new Vector3(0.070f, 0.140f, 1f);
             var mat = Unlit(Color.white);
             if (mat.HasProperty("_BaseMap")) mat.SetTexture("_BaseMap", tex);
             mat.mainTexture = tex;
@@ -684,8 +666,16 @@ namespace SafeGestures.XR
             bool menu = controller.IsPaused || controller.ReportShown || (hud != null && hud.ChoicesOpen) || (alert != null && alert.IsVisible)
                         || (voice != null && voice.IsListening && voice.UsesFallback && voice.ContextCommands.Count > 0);
             if (menu) { a |= simClick; b |= simNext; }
-            else if (simClick) { if (!SimClickOnObject()) DoCurrentStep(); return; }
+            else if (simClick)
+            {
+                // Les entrées du XR Interaction Simulator doivent parvenir au vrai grab, sans validation au clic.
+                if (disinfection != null && disinfection.IsManipulating) return;
+                if (XrInteractions.PointerBusy()) return;
+                if (!SimClickOnObject()) DoCurrentStep();
+                return;
+            }
             if (!a && !b) return;
+            if (disinfection != null && disinfection.IsManipulating && !menu) return;
 
             if (controller.IsPaused)
             {
@@ -772,16 +762,15 @@ namespace SafeGestures.XR
                 sb.Append("<color=#F4C542>Micro actif</color> (X maintenu) : dites « Appelle le quinze », « Toussez fort »…");
                 if (!string.IsNullOrEmpty(GameManager.Instance.Voice.LastHeard)) sb.Append("\nEntendu : ").Append(GameManager.Instance.Voice.LastHeard);
             }
-            else
-            {
-                string hint = ScenarioGuide.Instance != null ? ScenarioGuide.Instance.CurrentHint : null;
-                sb.Append(string.IsNullOrEmpty(hint) ? string.Empty : Wrap(ToXr(hint)));
-            }
+            // Dans le monde : aucune consigne superposée aux mains. Seules les décisions nécessaires restent lisibles.
+            if (disinfection != null && disinfection.IsManipulating && !controller.BriefingOpen && !controller.IsPaused && !controller.ReportShown && !(hud != null && hud.ChoicesOpen) && !(alert != null && alert.IsVisible)) sb.Clear();
+            if (alert != null && alert.IsVisible && phoneScreen != null) sb.Clear(); // les choix s'affichent sur le vrai téléphone
             panelText.text = sb.ToString();
             if (panelBack != null)
             {
                 // Le fond s'adapte au nombre de lignes ; caché s'il n'y a rien à lire.
                 panelBack.style.display = string.IsNullOrEmpty(panelText.text) ? UnityEngine.UIElements.DisplayStyle.None : UnityEngine.UIElements.DisplayStyle.Flex;
+                if (panelRt != null && panelRt.Quad != null) panelRt.Quad.gameObject.SetActive(!string.IsNullOrEmpty(panelText.text));
             }
         }
 
@@ -890,7 +879,7 @@ namespace SafeGestures.XR
         {
             // Une fenêtre est ouverte (mission, choix, téléphone) : le clic sert à la fenêtre, pas aux gestes.
             bool menuOpen = controller.BriefingOpen || (hud != null && hud.ChoicesOpen) || (alert != null && alert.IsVisible);
-            if (menuOpen)
+            if (menuOpen || (disinfection != null && disinfection.IsManipulating))
             {
                 pressStart = -1f;
                 return;
@@ -1004,7 +993,7 @@ namespace SafeGestures.XR
                     grab.GetComponent<XrHighlight>()?.Flash(0.6f);
                     string n = grab.name;
                     if (n.Contains("DAE")) ScenarioGuide.Instance?.CompleteTask("dae");
-                    else if (n.Contains("Gel")) ScenarioGuide.Instance?.CompleteTask("gel");
+                    else if (disinfection != null && disinfection.IsBottle(grab)) return true; // uniquement saisie XRI
                     else if (n.Contains("Telephone") && (alert == null || !alert.IsVisible)) router?.InjectAlert();
                     return true;
                 }

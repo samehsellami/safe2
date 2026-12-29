@@ -37,6 +37,8 @@ namespace SafeGestures.XR.Editor
             }
             config.xrOrigin = AssetDatabase.LoadAssetAtPath<GameObject>(origin);
             config.simulator = simulator != null ? AssetDatabase.LoadAssetAtPath<GameObject>(simulator) : null;
+            config.leftControllerHand = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Samples/XR Hands/1.10.0/HandVisualizer/Models/LeftHand.fbx");
+            config.rightControllerHand = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Samples/XR Hands/1.10.0/HandVisualizer/Models/RightHand.fbx");
             EditorUtility.SetDirty(config);
             AssetDatabase.SaveAssets();
 
