@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safegestures.example/schemas/result.schema.json",
+  "title": "SafeGestures — résultat de scénario",
+  "type": "object",
+  "required": [
+    "learnerId",
+    "sessionToken",
+    "scenarioId",
+    "scoreGlobal",
+    "scoresParCompetence",
+    "duree",
+    "erreurs",
+    "timestamp"
+  ],
+  "properties": {
+    "learnerId": {
+      "type": "string"
+    },
+    "sessionToken": {
+      "type": "string"
+    },
+    "scenarioId": {
+      "type": "string",
+      "examples": [
+        "choking_adult"
+      ]
+    },
+    "scoreGlobal": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "scoresParCompetence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "properties": {
+        "reactivite": {
+          "type": "integer",
+          "maximum": 20
+        },
+        "precision": {
+          "type": "integer",
+          "maximum": 30
+        },
+        "ordre": {
+          "type": "integer",
+          "maximum": 30
+        },
+        "communication": {
+          "type": "integer",
+          "maximum": 20
+        }
+      }
+    },
+    "duree": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Durée du scénario en secondes"
+    },
+    "erreurs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "timestamp"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reussite": {
+      "type": "boolean",
+      "description": "Extension : score ≥ 70 et chaque compétence ≥ son seuil"
+    },
+    "postTest": {
+      "type": "object",
+      "properties": {
+        "correct": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "ratio": {
+          "type": "number"
+        },
+        "passed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

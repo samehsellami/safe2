@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bb6ad5aa126a694084483f9e85c339c, type: 3}
+  m_Name: Competency_Reactivite
+  m_EditorClassIdentifier: SafeGestures.Runtime::SafeGestures.Data.CompetencyDefinition
+  key: reactivite
+  displayName: "R\xE9activit\xE9"
+  description: "Depuis le passage en obstruction totale : analyse < 10 s, premi\xE8re claque < 15 s ; appel des secours < 30 s apr\xE8s l'expulsion."
+  maxPoints: 20
+  passThreshold: 12
+  criteria:
+  - id: reco_time
+    label: Reconnaissance en moins de 10 s
+    points: 7
+  - id: first_blow_time
+    label: "Premi\xE8re claque en moins de 15 s"
+    points: 7
+  - id: alert_time
+    label: Appel en moins de 30 s
+    points: 6

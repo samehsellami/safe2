@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Common.uss" />
+    <Style src="WorldInstructions.uss" />
+    <ui:VisualElement class="world-root" picking-mode="Ignore">
+        <ui:VisualElement name="world-panel" class="world-panel">
+            <ui:Label name="world-title" class="world-title" />
+            <ui:Label name="world-body" class="world-body" />
+            <ui:VisualElement name="world-gestures" class="world-gestures">
+                <ui:Label name="world-counters" class="world-counters" />
+                <ui:VisualElement class="world-quality"><ui:VisualElement name="world-quality-fill" class="world-quality-fill" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="world-progress" class="world-progress"><ui:VisualElement name="world-progress-fill" class="world-progress-fill" /></ui:VisualElement>
+            <ui:Label name="world-feedback" class="world-feedback" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

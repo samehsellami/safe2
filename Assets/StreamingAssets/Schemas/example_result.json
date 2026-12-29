@@ -1,0 +1,31 @@
+{
+  "learnerId": "...",
+  "sessionToken": "...",
+  "scenarioId": "choking_adult",
+  "scoreGlobal": 82,
+  "scoresParCompetence": {
+    "reactivite": 16,
+    "precision": 26,
+    "ordre": 26,
+    "communication": 14
+  },
+  "duree": 245,
+  "erreurs": [
+    {
+      "code": "POSITION_FRONT",
+      "timestamp": 12.3
+    },
+    {
+      "code": "HEIMLICH_FORCE_LOW",
+      "timestamp": 45.1
+    }
+  ],
+  "timestamp": "2026-11-17T10:00:00Z",
+  "reussite": true,
+  "postTest": {
+    "correct": 5,
+    "total": 5,
+    "ratio": 1.0,
+    "passed": true
+  }
+}

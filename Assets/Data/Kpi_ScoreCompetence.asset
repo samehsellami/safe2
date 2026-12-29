@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c27b0ba230c87845ad4bce7b14aeaca, type: 3}
+  m_Name: Kpi_ScoreCompetence
+  m_EditorClassIdentifier: SafeGestures.Runtime::SafeGestures.Data.KpiDefinition
+  kpiId: competency_score
+  label: "Score par comp\xE9tence"
+  targetValue: 70
+  unit: '%'
+  comparison: 0
+  measurement: "Score de chaque comp\xE9tence / maximum de la comp\xE9tence."

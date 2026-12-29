@@ -1,0 +1,39 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Common.uss" />
+    <Style src="Debriefing.uss" />
+    <ui:VisualElement class="debrief-root">
+        <ui:VisualElement class="debrief-header">
+            <ui:VisualElement>
+                <ui:Label text="Débriefing — Étouffement" class="h1" />
+                <ui:Label name="learner-label" class="muted" />
+                <ui:Label name="verdict-label" class="verdict-label" />
+            </ui:VisualElement>
+            <ui:Label name="total-label" class="total-label" text="0 / 100" />
+        </ui:VisualElement>
+        <ui:VisualElement class="debrief-body">
+            <ui:VisualElement class="panel debrief-left">
+                <ui:Label text="Score par compétence (le trait blanc marque le seuil)" class="h2" />
+                <ui:VisualElement name="scores-list" />
+                <ui:Label text="Relecture des gestes (hauteur = durée d'appui ; lignes = force minimale claque / compression)" class="h2" />
+                <ui:VisualElement name="gesture-graph-host" />
+            </ui:VisualElement>
+            <ui:VisualElement class="panel debrief-right">
+                <ui:Label text="Timeline (i interpellation, E analyse, T obstruction totale, C claque, H compression, OK expulsion, 15 appel, S surveillance, ! erreur)" class="h2" />
+                <ui:ScrollView name="timeline-scroll" class="timeline-scroll" mode="Horizontal">
+                    <ui:VisualElement name="timeline-track" class="timeline-track" />
+                </ui:ScrollView>
+                <ui:Label name="event-detail" class="event-detail" />
+                <ui:Label text="Erreurs" class="h2" />
+                <ui:ScrollView name="errors-scroll" class="errors-scroll">
+                    <ui:VisualElement name="errors-list" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="debrief-footer">
+            <ui:Label name="export-status" class="export-status" />
+            <ui:Button name="export-button" text="Exporter le rapport PDF" />
+            <ui:Button name="home-button" text="Accueil" />
+            <ui:Button name="posttest-button" text="Passer au post-test" class="button--primary" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

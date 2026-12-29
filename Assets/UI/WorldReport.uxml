@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Common.uss" />
+    <Style src="WorldReport.uss" />
+    <ui:VisualElement name="report-root" class="report-root" picking-mode="Ignore">
+        <ui:VisualElement class="report-header">
+            <ui:VisualElement>
+                <ui:Label name="report-title" class="report-title" text="Rapport de session" />
+                <ui:Label name="report-learner" class="report-learner" text="Scénario en cours…" />
+            </ui:VisualElement>
+            <ui:Label name="report-total" class="report-total" text="— / 100" />
+        </ui:VisualElement>
+        <ui:Label name="report-verdict" class="report-verdict" />
+        <ui:VisualElement class="report-body">
+            <ui:VisualElement class="report-scores">
+                <ui:Label text="Compétences" class="report-h2" />
+                <ui:VisualElement name="report-score-list" />
+            </ui:VisualElement>
+            <ui:VisualElement class="report-errors">
+                <ui:Label text="Points à revoir" class="report-h2" />
+                <ui:VisualElement name="report-error-list" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="report-hint" class="report-hint" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,28 @@
+.debrief-root { flex-grow: 1; padding: 28px 36px; background-color: rgba(8, 12, 18, 0.55); }
+.debrief-header { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.total-label { font-size: 56px; -unity-font-style: bold; }
+.verdict-label { font-size: 26px; -unity-font-style: bold; }
+.verdict--ok { color: var(--sg-success); }
+.verdict--ko { color: var(--sg-error); }
+.debrief-body { flex-direction: row; flex-grow: 1; }
+.debrief-left { width: 46%; margin-right: 18px; }
+.debrief-right { flex-grow: 1; }
+.score-row { flex-direction: row; align-items: center; margin: 8px 0; }
+.score-label { width: 170px; font-size: 20px; }
+.score-value { width: 90px; -unity-text-align: middle-right; font-size: 20px; -unity-font-style: bold; }
+.score-row .bar-bg { height: 18px; }
+.threshold-marker { position: absolute; top: -3px; bottom: -3px; width: 3px; background-color: white; }
+.timeline-scroll { height: 110px; margin-top: 8px; }
+.timeline-track { height: 90px; background-color: rgba(255, 255, 255, 0.05); border-radius: 8px; }
+.timeline-tick { position: absolute; top: 0; font-size: 13px; color: var(--sg-muted); }
+.timeline-marker { position: absolute; width: 30px; height: 22px; padding: 0; margin: 0; font-size: 12px; border-radius: 6px; background-color: rgb(28, 120, 170); }
+.timeline-marker--gesture { background-color: rgb(46, 150, 100); }
+.timeline-marker--error { background-color: rgb(200, 50, 50); }
+.event-detail { min-height: 44px; margin-top: 6px; color: var(--sg-text); }
+.gesture-graph { height: 150px; margin-top: 6px; background-color: rgba(255, 255, 255, 0.04); border-radius: 8px; }
+.errors-scroll { flex-grow: 1; margin-top: 6px; }
+.error-row { flex-direction: row; align-items: center; justify-content: space-between; padding: 6px 10px; margin: 3px 0; border-radius: 8px; background-color: rgba(96, 18, 18, 0.55); }
+.error-row Label { flex-shrink: 1; flex-grow: 1; }
+.replay-button { width: 190px; }
+.debrief-footer { flex-direction: row; justify-content: flex-end; align-items: center; margin-top: 12px; }
+.export-status { flex-grow: 1; color: var(--sg-muted); font-size: 15px; }

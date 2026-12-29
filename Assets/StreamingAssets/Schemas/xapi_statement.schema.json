@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safegestures.example/schemas/xapi_statement.schema.json",
+  "title": "SafeGestures — statement xAPI 1.0.3 « completed »",
+  "type": "object",
+  "required": [
+    "id",
+    "actor",
+    "verb",
+    "object",
+    "result",
+    "timestamp"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "objectType",
+        "account"
+      ],
+      "properties": {
+        "objectType": {
+          "const": "Agent"
+        },
+        "name": {
+          "type": "string"
+        },
+        "account": {
+          "type": "object",
+          "required": [
+            "homePage",
+            "name"
+          ],
+          "properties": {
+            "homePage": {
+              "type": "string",
+              "format": "uri"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "verb": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "const": "http://adlnet.gov/expapi/verbs/completed"
+        },
+        "display": {
+          "type": "object"
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "required": [
+        "id",
+        "objectType"
+      ],
+      "properties": {
+        "objectType": {
+          "const": "Activity"
+        },
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "definition": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "object"
+            },
+            "type": {
+              "const": "http://adlnet.gov/expapi/activities/simulation"
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "score",
+        "success",
+        "completion"
+      ],
+      "properties": {
+        "score": {
+          "type": "object",
+          "required": [
+            "raw",
+            "min",
+            "max",
+            "scaled"
+          ],
+          "properties": {
+            "raw": {
+              "type": "integer"
+            },
+            "min": {
+              "const": 0
+            },
+            "max": {
+              "const": 100
+            },
+            "scaled": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "completion": {
+          "type": "boolean"
+        },
+        "duration": {
+          "type": "string",
+          "pattern": "^PT"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "registration": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bb6ad5aa126a694084483f9e85c339c, type: 3}
+  m_Name: Competency_Precision
+  m_EditorClassIdentifier: SafeGestures.Runtime::SafeGestures.Data.CompetencyDefinition
+  key: precision
+  displayName: "Pr\xE9cision"
+  description: "Analyse juste de l'obstruction (partielle puis totale, sans frapper une victime qui tousse), placement dos/abdomen, force, 5 gestes maximum par s\xE9rie, rel\xE2chement."
+  maxPoints: 30
+  passThreshold: 18
+  criteria:
+  - id: assessment
+    label: Analyse partielle / totale
+    points: 8
+  - id: placement
+    label: Placement des mains
+    points: 8
+  - id: force
+    label: Force suffisante
+    points: 6
+  - id: count
+    label: "Nombre de gestes par s\xE9rie"
+    points: 4
+  - id: release
+    label: "Rel\xE2chement entre les compressions"
+    points: 4

@@ -1,0 +1,30 @@
+.hud-root { flex-grow: 1; }
+.top-bar { position: absolute; top: 16px; left: 16px; right: 16px; flex-direction: row; justify-content: space-between; }
+.phase-label { font-size: 22px; -unity-font-style: bold; background-color: var(--sg-bg); padding: 6px 14px; border-radius: 8px; }
+.timer-label { font-size: 22px; background-color: var(--sg-bg); padding: 6px 14px; border-radius: 8px; -unity-font-style: bold; }
+.instruction-panel { position: absolute; top: 70px; left: 16px; width: 520px; }
+.counters-panel { position: absolute; top: 70px; right: 16px; width: 360px; }
+.quality-panel { position: absolute; top: 160px; right: 16px; width: 360px; }
+.quality-row { flex-direction: row; align-items: center; }
+.quality-value { width: 64px; -unity-text-align: middle-right; }
+.crosshair { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin-left: -4px; margin-top: -4px; border-radius: 4px; background-color: rgba(255, 255, 255, 0.85); }
+.aim-label { position: absolute; left: 50%; top: 52%; width: 300px; margin-left: -150px; -unity-text-align: upper-center; color: var(--sg-muted); }
+.progress-panel { position: absolute; left: 50%; top: 58%; width: 460px; margin-left: -230px; }
+.message-stack { position: absolute; left: 16px; bottom: 120px; width: 560px; }
+.subtitle { position: absolute; left: 50%; bottom: 70px; width: 1000px; margin-left: -500px; -unity-text-align: middle-center; font-size: 22px; background-color: rgba(0, 0, 0, 0.7); padding: 8px 16px; border-radius: 8px; }
+.choices-panel { position: absolute; left: 50%; top: 30%; width: 760px; margin-left: -380px; }
+.choice-button { -unity-text-align: middle-left; white-space: normal; }
+.voice-panel { position: absolute; right: 16px; bottom: 120px; width: 460px; border-color: var(--sg-accent); border-width: 2px; }
+.voice-choice { -unity-text-align: middle-left; }
+.voice-choice--selected { border-color: var(--sg-accent); border-width: 2px; background-color: rgb(28, 120, 170); }
+.voice-hint { color: var(--sg-muted); }
+.prompts-bar { position: absolute; left: 0; right: 0; bottom: 12px; flex-direction: row; justify-content: center; flex-wrap: wrap; }
+.prompt { flex-direction: row; align-items: center; margin: 0 10px; background-color: var(--sg-bg); padding: 4px 8px; border-radius: 6px; }
+.prompt-key { background-color: rgb(52, 70, 90); padding: 2px 8px; border-radius: 4px; margin-right: 6px; -unity-font-style: bold; font-size: 15px; }
+.prompt-action { font-size: 15px; }
+.tutorial-panel { position: absolute; top: 300px; left: 16px; width: 520px; }
+.tutorial-step { color: var(--sg-muted); margin: 2px 0; }
+.tutorial-step--done { color: var(--sg-success); }
+.tutorial-step--current { color: var(--sg-text); -unity-font-style: bold; }
+.memo-panel { position: absolute; left: 50%; top: 18%; width: 900px; margin-left: -450px; }
+.haptic-flash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-width: 14px; border-color: rgba(46, 160, 220, 0.9); opacity: 0; transition-property: opacity; transition-duration: 0.08s; }

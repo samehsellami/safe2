@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6854c37377aebb4cbaac0e6fb6cc997, type: 3}
+  m_Name: SharedScoreConfig
+  m_EditorClassIdentifier: SafeGestures.Runtime::SafeGestures.Data.SharedScoreConfig
+  globalPassScore: 70
+  competencies:
+  - {fileID: 11400000, guid: e024ca293ba511446812424fd088862e, type: 2}
+  - {fileID: 11400000, guid: c1a29c8e3a766f84b93b3606e8a02f40, type: 2}
+  - {fileID: 11400000, guid: 7f0f98983ed00314abdbd08e0d65ba54, type: 2}
+  - {fileID: 11400000, guid: 7453a367fde157f45935aeca7bf3503b, type: 2}
+  postTestPassRatio: 0.8
+  issuerName: "SafeGestures \u2014 Centre de formation"
+  issuerUrl: https://safegestures.example/badges
+  badgeName: "SafeGestures \u2014 D\xE9sobstruction des voies a\xE9riennes (adulte)"
+  badgeDescription: "A r\xE9alis\xE9 en simulation la reconnaissance d'une obstruction totale, les claques dans le dos, les compressions abdominales, l'alerte et la surveillance (r\xE9f\xE9rentiel PSC1/SST)."

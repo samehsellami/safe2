@@ -1,0 +1,21 @@
+.report-root { width: 1600px; height: 900px; padding: 40px 56px; background-color: rgb(14, 22, 32); border-width: 6px; border-color: rgb(46, 160, 220); }
+.report-header { flex-direction: row; justify-content: space-between; align-items: center; }
+.report-title { font-size: 54px; -unity-font-style: bold; color: white; }
+.report-learner { font-size: 28px; color: rgb(160, 176, 190); }
+.report-total { font-size: 96px; -unity-font-style: bold; color: white; }
+.report-verdict { font-size: 36px; -unity-font-style: bold; margin: 6px 0 18px 0; }
+.report-verdict--ok { color: rgb(46, 178, 112); }
+.report-verdict--ko { color: rgb(220, 70, 70); }
+.report-body { flex-direction: row; flex-grow: 1; }
+.report-scores { width: 52%; margin-right: 40px; }
+.report-errors { flex-grow: 1; }
+.report-h2 { font-size: 32px; -unity-font-style: bold; color: white; margin-bottom: 10px; }
+.report-row { flex-direction: row; align-items: center; margin: 10px 0; }
+.report-row-label { width: 260px; font-size: 30px; color: rgb(225, 232, 238); }
+.report-row-value { width: 120px; font-size: 30px; -unity-font-style: bold; -unity-text-align: middle-right; color: white; }
+.report-bar { flex-grow: 1; height: 28px; background-color: rgba(255, 255, 255, 0.12); border-radius: 14px; overflow: hidden; }
+.report-bar-fill { height: 100%; background-color: rgb(46, 178, 112); }
+.report-bar-fill--low { background-color: rgb(200, 50, 50); }
+.report-error { font-size: 26px; color: rgb(240, 200, 200); margin: 6px 0; white-space: normal; }
+.report-ok { font-size: 28px; color: rgb(140, 220, 170); }
+.report-hint { font-size: 30px; color: rgb(46, 160, 220); -unity-text-align: middle-center; margin-top: 16px; }

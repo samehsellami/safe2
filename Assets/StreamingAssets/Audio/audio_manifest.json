@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "language": "fr-FR",
+  "format": "wav PCM 16 bits, 22050 Hz mono",
+  "entries": [
+    {
+      "id": "fb_5_claques_max",
+      "speaker": "narrateur",
+      "text": "Assez de claques : passez aux compressions abdominales."
+    },
+    {
+      "id": "fb_5_compressions_max",
+      "speaker": "narrateur",
+      "text": "Assez de compressions : reprenez les claques dans le dos."
+    },
+    {
+      "id": "fb_alertez",
+      "speaker": "narrateur",
+      "text": "Alertez les secours sans attendre : le 15 ou le 112."
+    },
+    {
+      "id": "fb_approchez",
+      "speaker": "narrateur",
+      "text": "Approchez-vous de la victime, par l'arrière."
+    },
+    {
+      "id": "fb_commencez_claques",
+      "speaker": "narrateur",
+      "text": "Commencez par les claques dans le dos."
+    },
+    {
+      "id": "fb_consigne_temoin",
+      "speaker": "narrateur",
+      "text": "Donnez une consigne utile au témoin : prévenir et guider les secours."
+    },
+    {
+      "id": "fb_entre_omoplates",
+      "speaker": "narrateur",
+      "text": "Frappez entre les omoplates, avec le talon de la main."
+    },
+    {
+      "id": "fb_message_incomplet",
+      "speaker": "narrateur",
+      "text": "Message incomplet : lieu, victime, état et gestes effectués."
+    },
+    {
+      "id": "fb_ne_raccrochez_pas",
+      "speaker": "narrateur",
+      "text": "Ne raccrochez pas avant que le régulateur vous y autorise."
+    },
+    {
+      "id": "fb_placez_derriere",
+      "speaker": "narrateur",
+      "text": "Placez-vous derrière la victime."
+    },
+    {
+      "id": "fb_pls_avant",
+      "speaker": "narrateur",
+      "text": "Ne laissez pas une victime inconsciente qui respire sans l'avoir mise en position latérale de sécurité !"
+    },
+    {
+      "id": "fb_pls_ok",
+      "speaker": "narrateur",
+      "text": "Victime installée en position latérale de sécurité."
+    },
+    {
+      "id": "fb_plus_fort",
+      "speaker": "narrateur",
+      "text": "Plus fort !"
+    },
+    {
+      "id": "fb_plus_lentement",
+      "speaker": "narrateur",
+      "text": "Plus lentement : une compression toutes les deux secondes."
+    },
+    {
+      "id": "fb_plus_vite",
+      "speaker": "narrateur",
+      "text": "Plus rapidement : une compression toutes les deux secondes."
+    },
+    {
+      "id": "fb_priorite_desob",
+      "speaker": "narrateur",
+      "text": "Priorité à la désobstruction : demandez au témoin de prévenir l'accueil."
+    },
+    {
+      "id": "fb_rassurez",
+      "speaker": "narrateur",
+      "text": "Rassurez la victime et gardez-la au repos."
+    },
+    {
+      "id": "fb_reagissez",
+      "speaker": "narrateur",
+      "text": "Réagissez plus vite : reconnaissez l'obstruction totale en moins de dix secondes."
+    },
+    {
+      "id": "fb_relachez",
+      "speaker": "narrateur",
+      "text": "Relâchez complètement entre deux compressions."
+    },
+    {
+      "id": "fb_respiration_10s",
+      "speaker": "narrateur",
+      "text": "Vérification interrompue : observez la respiration pendant dix secondes."
+    },
+    {
+      "id": "fb_restez_aupres",
+      "speaker": "narrateur",
+      "text": "Restez auprès de la victime."
+    },
+    {
+      "id": "fb_restez_derriere",
+      "speaker": "narrateur",
+      "text": "Appuyez sur C pour vous placer derrière la victime."
+    },
+    {
+      "id": "fb_sous_sternum",
+      "speaker": "narrateur",
+      "text": "Placez vos mains sous le sternum, au creux de l'estomac."
+    },
+    {
+      "id": "fb_temoin_part",
+      "speaker": "narrateur",
+      "text": "Le témoin part prévenir l'accueil."
+    },
+    {
+      "id": "p1_obstruction_totale",
+      "speaker": "narrateur",
+      "text": "Obstruction totale : agissez vite !"
+    },
+    {
+      "id": "p1_touchez_epaule",
+      "speaker": "narrateur",
+      "text": "Interpellez d'abord la victime : touchez son épaule."
+    },
+    {
+      "id": "p2_passez_heimlich",
+      "speaker": "narrateur",
+      "text": "L'objet n'est pas expulsé : passez aux compressions abdominales."
+    },
+    {
+      "id": "p2_reprenez_claques",
+      "speaker": "narrateur",
+      "text": "L'objet n'est toujours pas expulsé : reprenez cinq claques dans le dos."
+    },
+    {
+      "id": "p2_terminez_claques",
+      "speaker": "narrateur",
+      "text": "Terminez d'abord la série de cinq claques dans le dos."
+    },
+    {
+      "id": "p2_verifiez_bouche",
+      "speaker": "narrateur",
+      "text": "L'objet est expulsé ! Vérifiez la bouche."
+    },
+    {
+      "id": "p4_equipe_arrive",
+      "speaker": "narrateur",
+      "text": "Restez avec elle, l'équipe arrive."
+    },
+    {
+      "id": "p4_raccrochez",
+      "speaker": "narrateur",
+      "text": "Les secours sont arrivés. Le régulateur vous autorise à raccrocher."
+    },
+    {
+      "id": "p4_respire",
+      "speaker": "narrateur",
+      "text": "La victime respire normalement."
+    },
+    {
+      "id": "p4_victime_calme",
+      "speaker": "narrateur",
+      "text": "La victime se calme et reste au repos."
+    },
+    {
+      "id": "reg_112_accueil",
+      "speaker": "regulateur",
+      "text": "Numéro d'urgence, je vous mets en relation avec le SAMU. Que se passe-t-il ?"
+    },
+    {
+      "id": "reg_15_accueil",
+      "speaker": "regulateur",
+      "text": "SAMU, j'écoute. Où êtes-vous, que se passe-t-il ?"
+    },
+    {
+      "id": "reg_consignes",
+      "speaker": "regulateur",
+      "text": "Je vous envoie une équipe. Laissez-la dans la position où elle se sent le mieux, surveillez sa respiration, parlez-lui. Ne raccrochez pas."
+    },
+    {
+      "id": "reg_consignes_pls",
+      "speaker": "regulateur",
+      "text": "Je vous envoie une équipe. Laissez-la en PLS, surveillez sa respiration en permanence et ne raccrochez pas."
+    },
+    {
+      "id": "reg_ne_raccrochez_pas",
+      "speaker": "regulateur",
+      "text": "Ne raccrochez pas, restez en ligne jusqu'à l'arrivée des secours !"
+    },
+    {
+      "id": "reg_precisez",
+      "speaker": "regulateur",
+      "text": "Pouvez-vous préciser ?"
+    },
+    {
+      "id": "reg_raccrochez",
+      "speaker": "regulateur",
+      "text": "Les secours sont avec vous. Vous pouvez raccrocher. Merci pour votre aide."
+    },
+    {
+      "id": "tl_p1_gorge",
+      "speaker": "narrateur",
+      "text": "Elle cesse de tousser, porte les mains à sa gorge et ne respire plus."
+    },
+    {
+      "id": "tl_p1_temoin",
+      "speaker": "temoin",
+      "text": "Il s'étouffe ! Faites quelque chose !"
+    },
+    {
+      "id": "tl_p2_expulse",
+      "speaker": "narrateur",
+      "text": "L'objet est expulsé : la victime tousse et reprend son souffle."
+    },
+    {
+      "id": "tl_p4_secours",
+      "speaker": "secouriste",
+      "text": "Bonjour, nous prenons le relais. Vous avez bien fait de rester auprès d'elle."
+    },
+    {
+      "id": "inst_evaluation",
+      "speaker": "narrateur",
+      "text": "Une personne s'étouffe en mangeant. Approchez-vous, interpellez-la et observez : tousse-t-elle ? Peut-elle parler ? Adaptez votre conduite."
+    },
+    {
+      "id": "inst_reconnaissance",
+      "speaker": "narrateur",
+      "text": "La situation change ! Interpellez de nouveau la victime, analysez, puis placez-vous derrière elle."
+    },
+    {
+      "id": "inst_placez_derriere",
+      "speaker": "narrateur",
+      "text": "Placez-vous derrière la victime et appuyez sur C."
+    },
+    {
+      "id": "inst_desobstruction",
+      "speaker": "narrateur",
+      "text": "Penchez la victime en avant. Jusqu'à cinq claques entre les omoplates. Si l'objet ne sort pas, cinq compressions au creux de l'estomac, une toutes les deux secondes."
+    },
+    {
+      "id": "inst_alerte",
+      "speaker": "narrateur",
+      "text": "Alertez les secours : composez le 15 ou le 112, et donnez le lieu, la victime, son état et les gestes effectués."
+    },
+    {
+      "id": "inst_alerte_pls",
+      "speaker": "narrateur",
+      "text": "La victime a perdu connaissance mais respire : mettez-la en position latérale de sécurité, puis alertez le 15 ou le 112."
+    },
+    {
+      "id": "inst_surveillance",
+      "speaker": "narrateur",
+      "text": "Restez auprès de la victime. Vérifiez sa respiration, parlez-lui pour la rassurer, et ne raccrochez qu'avec l'accord du régulateur."
+    },
+    {
+      "id": "inst_surveillance_pls",
+      "speaker": "narrateur",
+      "text": "Restez auprès de la victime en position latérale de sécurité, surveillez sa respiration et ne raccrochez qu'avec l'accord du régulateur."
+    },
+    {
+      "id": "inst_fin",
+      "speaker": "narrateur",
+      "text": "Les secours ont pris le relais. Votre rapport s'affiche au mur."
+    },
+    {
+      "id": "p0_reponse_partielle",
+      "speaker": "victime",
+      "text": "Oui… ça passe mal !"
+    },
+    {
+      "id": "p0_encouragez_toux",
+      "speaker": "narrateur",
+      "text": "Toussez fort, continuez à tousser, je reste avec vous."
+    },
+    {
+      "id": "p0_alerte_partielle",
+      "speaker": "narrateur",
+      "text": "Tant qu'elle tousse efficacement, encouragez-la et surveillez. Alertez si cela persiste ou s'aggrave."
+    },
+    {
+      "id": "p1_reponse_totale",
+      "speaker": "narrateur",
+      "text": "La victime fait oui de la tête, sans un son, les mains à la gorge."
+    },
+    {
+      "id": "fb_partielle_ne_pas_frapper",
+      "speaker": "narrateur",
+      "text": "Obstruction partielle : la victime tousse, ne la frappez pas ! Encouragez-la à tousser."
+    },
+    {
+      "id": "fb_analyse_partielle",
+      "speaker": "narrateur",
+      "text": "Elle tousse et parle : c'est une obstruction partielle. Encouragez-la à tousser."
+    },
+    {
+      "id": "fb_analyse_totale",
+      "speaker": "narrateur",
+      "text": "Elle ne peut plus parler, tousser ni respirer : c'est une obstruction totale."
+    },
+    {
+      "id": "tl_p0_toux",
+      "speaker": "narrateur",
+      "text": "Elle tousse fort, le visage rouge, et se tient la gorge."
+    },
+    {
+      "id": "tl_p0_temoin",
+      "speaker": "temoin",
+      "text": "Elle a avalé de travers !"
+    }
+  ]
+}

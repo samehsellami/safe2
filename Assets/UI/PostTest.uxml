@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Common.uss" />
+    <Style src="PostTest.uss" />
+    <ui:VisualElement class="posttest-root">
+        <ui:VisualElement name="quiz-panel" class="panel quiz-panel">
+            <ui:Label text="Post-test — Étouffement" class="h1" />
+            <ui:Label text="5 questions. Les réponses ne sont pas corrigées pendant le test." class="muted" />
+            <ui:Label name="question-counter" class="question-counter" />
+            <ui:Label name="question-prompt" class="question-prompt" />
+            <ui:RadioButtonGroup name="answers-group" class="answers-group" />
+            <ui:Label name="quiz-warning" class="quiz-warning" />
+            <ui:VisualElement class="quiz-nav">
+                <ui:Button name="prev-button" text="Précédente" />
+                <ui:Button name="next-button" text="Suivante" class="button--primary" />
+                <ui:Button name="submit-button" text="Valider le post-test" class="button--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="result-panel" class="panel result-panel">
+            <ui:Label text="Résultats" class="h1" />
+            <ui:Label name="result-score" class="result-score" />
+            <ui:Label name="result-status" class="result-status" />
+            <ui:Label name="result-files" class="result-files" />
+            <ui:Button name="home-button" text="Retour à l'accueil" class="button--primary" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

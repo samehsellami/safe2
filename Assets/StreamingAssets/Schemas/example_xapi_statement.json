@@ -1,0 +1,71 @@
+{
+  "id": "3f1c9a52-6a44-4c1e-9a0e-8d3b2f7c1e11",
+  "actor": {
+    "objectType": "Agent",
+    "name": "Apprenant Exemple",
+    "account": {
+      "homePage": "https://lms.example",
+      "name": "..."
+    }
+  },
+  "verb": {
+    "id": "http://adlnet.gov/expapi/verbs/completed",
+    "display": {
+      "fr-FR": "a terminé",
+      "en-US": "completed"
+    }
+  },
+  "object": {
+    "objectType": "Activity",
+    "id": "https://safegestures.example/activities/scenarios/choking_adult",
+    "definition": {
+      "name": {
+        "fr-FR": "Étouffement — obstruction totale des voies aériennes (adulte)"
+      },
+      "type": "http://adlnet.gov/expapi/activities/simulation"
+    }
+  },
+  "result": {
+    "score": {
+      "raw": 82,
+      "min": 0,
+      "max": 100,
+      "scaled": 0.82
+    },
+    "success": true,
+    "completion": true,
+    "duration": "PT4M5S",
+    "extensions": {
+      "https://safegestures.example/xapi/extensions/scores-par-competence": {
+        "reactivite": 16,
+        "precision": 26,
+        "ordre": 26,
+        "communication": 14
+      },
+      "https://safegestures.example/xapi/extensions/erreurs": [
+        {
+          "code": "POSITION_FRONT",
+          "timestamp": 12.3
+        },
+        {
+          "code": "HEIMLICH_FORCE_LOW",
+          "timestamp": 45.1
+        }
+      ],
+      "https://safegestures.example/xapi/extensions/post-test": {
+        "correct": 5,
+        "total": 5,
+        "passed": true
+      }
+    }
+  },
+  "context": {
+    "registration": "0b6f3e2a-1d4c-4f6e-8a2b-5c7d9e0f1a2b",
+    "platform": "SafeGestures PC (Windows)",
+    "language": "fr-FR",
+    "extensions": {
+      "https://safegestures.example/xapi/extensions/session-token": "0b6f3e2a-1d4c-4f6e-8a2b-5c7d9e0f1a2b"
+    }
+  },
+  "timestamp": "2026-11-17T10:00:00Z"
+}

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "language": "fr-FR",
+  "minimumConfidence": "Medium",
+  "pushToTalkReleaseDelay": 0.8,
+  "commands": [
+    {
+      "id": "encourage_cough",
+      "label": "Encourager à tousser",
+      "phrases": [
+        "toussez",
+        "toussez fort",
+        "continuez à tousser",
+        "continuez de tousser",
+        "essayez de tousser"
+      ]
+    },
+    {
+      "id": "call_15",
+      "label": "Appeler le 15 (SAMU)",
+      "phrases": [
+        "appelle le quinze",
+        "appelez le quinze",
+        "j'appelle le quinze",
+        "appelle le samu",
+        "appelez le samu"
+      ]
+    },
+    {
+      "id": "call_112",
+      "label": "Appeler le 112",
+      "phrases": [
+        "appelle le cent douze",
+        "appelez le cent douze",
+        "j'appelle le cent douze",
+        "appelle le un un deux"
+      ]
+    },
+    {
+      "id": "call_help",
+      "label": "Appeler les secours",
+      "phrases": [
+        "appelle les secours",
+        "appelez les secours",
+        "j'appelle les secours",
+        "il faut appeler les secours"
+      ]
+    },
+    {
+      "id": "msg_lieu",
+      "label": "Message : lieu",
+      "phrases": [
+        "je suis à l'hôpital",
+        "nous sommes à l'hôpital",
+        "salle de simulation",
+        "deuxième étage salle de simulation"
+      ]
+    },
+    {
+      "id": "msg_victime",
+      "label": "Message : victime",
+      "phrases": [
+        "un homme adulte",
+        "une personne adulte",
+        "c'est un adulte",
+        "un homme d'environ quarante ans"
+      ]
+    },
+    {
+      "id": "msg_etat",
+      "label": "Message : état",
+      "phrases": [
+        "il s'est étouffé",
+        "elle s'est étouffée",
+        "il respire",
+        "elle respire",
+        "il est conscient",
+        "elle est consciente",
+        "il a perdu connaissance mais respire",
+        "elle a perdu connaissance mais respire"
+      ]
+    },
+    {
+      "id": "msg_gestes",
+      "label": "Message : gestes effectués",
+      "phrases": [
+        "j'ai fait des claques dans le dos",
+        "j'ai fait les compressions abdominales",
+        "claques dans le dos et compressions abdominales",
+        "l'objet est sorti"
+      ]
+    },
+    {
+      "id": "talk_reassure",
+      "label": "Rassurer la victime",
+      "phrases": [
+        "je reste avec vous",
+        "les secours arrivent",
+        "restez calme",
+        "respirez calmement"
+      ]
+    },
+    {
+      "id": "instruct_witness",
+      "label": "Consigne au témoin",
+      "phrases": [
+        "allez prévenir l'accueil",
+        "prévenez l'accueil",
+        "allez chercher de l'aide",
+        "guidez les secours"
+      ]
+    },
+    {
+      "id": "hang_up",
+      "label": "Raccrocher",
+      "phrases": [
+        "je raccroche",
+        "au revoir"
+      ]
+    }
+  ]
+}

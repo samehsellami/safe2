@@ -1,0 +1,16 @@
+{
+    "name": "SafeGestures.XR.Editor",
+    "rootNamespace": "SafeGestures.XR.Editor",
+    "references": [ "SafeGestures.XR", "SafeGestures.Runtime" ],
+    "includePlatforms": [ "Editor" ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [ "SG_XRI" ],
+    "versionDefines": [
+        { "name": "com.unity.xr.interaction.toolkit", "expression": "3.0.0", "define": "SG_XRI" }
+    ],
+    "noEngineReferences": false
+}

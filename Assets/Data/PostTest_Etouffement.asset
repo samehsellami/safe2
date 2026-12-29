@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fca9309b2a5f4e46af83b663b37d139, type: 3}
+  m_Name: PostTest_Etouffement
+  m_EditorClassIdentifier: SafeGestures.Runtime::SafeGestures.Data.PostTestDefinition
+  testId: choking_adult_posttest
+  questions:
+  - id: q1
+    prompt: "Un adulte porte les mains \xE0 sa gorge, ne peut plus parler, ni tousser, ni respirer. Il s'agit :"
+    options:
+    - "D'une obstruction partielle des voies a\xE9riennes"
+    - "D'une obstruction totale des voies a\xE9riennes"
+    - D'une crise d'asthme
+    - D'un malaise cardiaque
+    correctIndex: 1
+    explanation: "Impossibilit\xE9 de parler, tousser et respirer : obstruction totale, urgence vitale."
+  - id: q2
+    prompt: "Face \xE0 un adulte conscient en obstruction totale, le premier geste est :"
+    options:
+    - L'allonger en PLS
+    - "Lui donner \xE0 boire"
+    - "Donner jusqu'\xE0 5 claques vigoureuses dans le dos"
+    - "Pratiquer imm\xE9diatement des compressions thoraciques"
+    correctIndex: 2
+    explanation: "Victime pench\xE9e en avant, jusqu'\xE0 5 claques dans le dos."
+  - id: q3
+    prompt: 'Les claques dans le dos se donnent :'
+    options:
+    - Avec le poing, au milieu du dos
+    - Avec le talon de la main, entre les omoplates
+    - Du bout des doigts, sur la nuque
+    - Avec la paume, sur le bas du dos
+    correctIndex: 1
+    explanation: "Talon de la main, entre les deux omoplates, victime pench\xE9e vers l'avant."
+  - id: q4
+    prompt: 'Si les claques dans le dos sont inefficaces :'
+    options:
+    - On attend que la victime se calme
+    - "On pratique jusqu'\xE0 5 compressions abdominales, poing au creux de l'estomac"
+    - "On recommence ind\xE9finiment les claques"
+    - On tape plus fort sur la poitrine
+    correctIndex: 1
+    explanation: Poing au creux de l'estomac, au-dessus du nombril et sous le sternum, tirer franchement vers soi et vers le haut ; alterner avec les claques.
+  - id: q5
+    prompt: "Apr\xE8s la d\xE9sobstruction, la victime est consciente et respire. Vous devez :"
+    options:
+    - La laisser repartir, tout va bien
+    - "L'installer dans la position o\xF9 elle se sent le mieux, la r\xE9conforter, alerter (15) et la surveiller"
+    - La mettre en PLS
+    - "Lui faire pratiquer un effort pour v\xE9rifier qu'elle r\xE9cup\xE8re"
+    correctIndex: 1
+    explanation: "Installation confortable, r\xE9confort, alerte et surveillance : un avis m\xE9dical est n\xE9cessaire apr\xE8s des compressions abdominales."

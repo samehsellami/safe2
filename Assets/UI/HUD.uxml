@@ -1,0 +1,60 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Common.uss" />
+    <Style src="HUD.uss" />
+    <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
+        <ui:VisualElement name="haptic-flash" class="haptic-flash" picking-mode="Ignore" />
+        <ui:VisualElement class="top-bar" picking-mode="Ignore">
+            <ui:Label name="phase-label" class="phase-label" text="SafeGestures" />
+            <ui:Label name="timer-label" class="timer-label" text="00:00" />
+        </ui:VisualElement>
+        <ui:VisualElement name="instruction-panel" class="panel instruction-panel" picking-mode="Ignore">
+            <ui:Label name="instruction-title" class="h2" />
+            <ui:Label name="instruction-body" />
+        </ui:VisualElement>
+        <ui:VisualElement name="counters-panel" class="panel counters-panel" picking-mode="Ignore">
+            <ui:Label name="blows-label" text="Claques dans le dos : 0/5" />
+            <ui:Label name="thrusts-label" text="Compressions abdominales : 0/5" />
+        </ui:VisualElement>
+        <ui:VisualElement name="quality-panel" class="panel quality-panel" picking-mode="Ignore">
+            <ui:Label text="Qualité de la désobstruction (fréquence, placement, force)" class="muted" />
+            <ui:VisualElement class="quality-row">
+                <ui:VisualElement class="bar-bg"><ui:VisualElement name="quality-fill" class="bar-fill" /></ui:VisualElement>
+                <ui:Label name="quality-value" class="quality-value" text="0 %" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="crosshair" class="crosshair" picking-mode="Ignore" />
+        <ui:Label name="aim-label" class="aim-label" picking-mode="Ignore" />
+        <ui:VisualElement name="progress-panel" class="panel progress-panel" picking-mode="Ignore">
+            <ui:Label name="progress-label" />
+            <ui:VisualElement class="bar-bg"><ui:VisualElement name="progress-fill" class="bar-fill" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="message-stack" class="message-stack" picking-mode="Ignore" />
+        <ui:Label name="subtitle" class="subtitle" picking-mode="Ignore" />
+        <ui:VisualElement name="tutorial-panel" class="panel tutorial-panel" picking-mode="Ignore">
+            <ui:Label text="Tutoriel" class="h2" />
+            <ui:VisualElement name="tutorial-list" />
+        </ui:VisualElement>
+        <ui:VisualElement name="voice-panel" class="panel voice-panel">
+            <ui:Label name="voice-status" class="h2" text="Micro" />
+            <ui:Label name="voice-last" class="muted" />
+            <ui:VisualElement name="voice-list" />
+        </ui:VisualElement>
+        <ui:VisualElement name="choices-panel" class="panel choices-panel">
+            <ui:Label name="choices-prompt" class="h2" />
+            <ui:VisualElement name="choices-list" />
+        </ui:VisualElement>
+        <ui:VisualElement name="memo-panel" class="panel memo-panel" picking-mode="Ignore">
+            <ui:Label text="Mémo (Tab / View pour fermer)" class="h2" />
+            <ui:Label name="memo-text" />
+        </ui:VisualElement>
+        <ui:VisualElement name="prompts-bar" class="prompts-bar" picking-mode="Ignore" />
+        <ui:VisualElement name="pause-overlay" class="overlay">
+            <ui:VisualElement class="panel dialog">
+                <ui:Label text="Pause" class="h1" />
+                <ui:Button name="resume-button" text="Reprendre" class="button--primary" />
+                <ui:Button name="restart-button" text="Recommencer" />
+                <ui:Button name="quit-button" text="Retour à l'accueil" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

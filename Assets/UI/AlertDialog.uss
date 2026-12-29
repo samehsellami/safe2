@@ -1,0 +1,18 @@
+.phone-root { width: 512px; height: 1024px; background-color: rgb(14, 18, 24); padding: 28px 24px; }
+.phone-header { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.phone-title { font-size: 34px; -unity-font-style: bold; }
+.close-button { width: 56px; height: 56px; font-size: 26px; }
+.dial-button { height: 150px; font-size: 44px; -unity-font-style: bold; margin: 14px 0; background-color: rgb(170, 36, 36); border-radius: 22px; }
+.dial-button:hover { background-color: rgb(200, 50, 50); }
+.dial-hint { font-size: 22px; color: var(--sg-muted); -unity-text-align: middle-center; }
+.message-prompt { font-size: 24px; margin-bottom: 10px; }
+.item-row { margin: 8px 0; padding: 10px; border-radius: 12px; background-color: rgb(26, 34, 44); border-width: 2px; border-color: rgba(255, 255, 255, 0.08); }
+.item-row--ok { border-color: var(--sg-success); }
+.item-row--wrong { border-color: var(--sg-error); }
+.item-label { font-size: 24px; -unity-font-style: bold; margin-bottom: 4px; }
+.item-choice { font-size: 20px; white-space: normal; -unity-text-align: middle-left; margin: 3px 0; }
+.finish-button { margin-top: 12px; height: 70px; font-size: 24px; }
+.regulator-text { font-size: 28px; margin: 20px 0; white-space: normal; }
+.call-status { font-size: 24px; color: var(--sg-muted); margin-bottom: 20px; }
+.hangup-button { height: 120px; font-size: 34px; border-radius: 60px; background-color: rgb(90, 40, 40); }
+.hangup--allowed { background-color: rgb(196, 40, 40); }

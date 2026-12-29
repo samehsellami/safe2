@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aee03d8835603c4b97fbda3f600130d, type: 3}
+  m_Name: ChokeScenarioDefinition
+  m_EditorClassIdentifier: SafeGestures.Runtime::SafeGestures.Data.ChokeScenarioDefinition
+  scenarioId: choking_adult
+  title: "\xC9touffement \u2014 obstruction totale des voies a\xE9riennes (adulte)"
+  steps:
+  - {fileID: 11400000, guid: 136c0bdda9962bc45853f9d9b46977ba, type: 2}
+  - {fileID: 11400000, guid: dc939aee37b66bd458eedc4f23cf088a, type: 2}
+  - {fileID: 11400000, guid: 4b47bdf45faab524da918fe10df67aa0, type: 2}
+  - {fileID: 11400000, guid: 77645e3806852db438ba5a715044029e, type: 2}
+  - {fileID: 11400000, guid: a8812a74123ef6b4f9d19b7bfb2cfe78, type: 2}
+  - {fileID: 11400000, guid: 3aaccce8b2852f540b3c99ba7894cd00, type: 2}
+  startsWithPartialObstruction: 1
+  partialDuration: 18
+  recognitionTimeLimit: 10
+  firstBackBlowTimeLimit: 15
+  alertTimeLimit: 30
+  frontTolerance: 3
+  proximityDistance: 2
+  lockDistance: 1.4
+  leaveDistance: 3.5
+  maxBackBlowsPerSeries: 5
+  backBlowMinHold: 0.25
+  backBlowFirmHold: 0.6
+  backBlowMinPlacement: 0.35
+  maxThrustsPerSeries: 5
+  thrustMinHold: 0.4
+  thrustDeepHold: 0.9
+  thrustInterval: 2
+  thrustIntervalTolerance: 0.6
+  thrustMinRelease: 0.4
+  thrustMinPlacement: 0.35
+  validThrustsForRelief: 5
+  reliefOutcome: 0
+  breathingCheckDuration: 10
+  breathingCheckDistance: 1.6
+  messageItems:
+  - id: lieu
+    label: Lieu
+    correctText: "H\xF4pital SafeGestures, 2e \xE9tage, salle de simulation 3"
+    correctTextUnconscious: 
+    wrongText: "Je ne sais pas trop o\xF9 je suis"
+  - id: victime
+    label: Victime
+    correctText: Un adulte d'environ 40 ans
+    correctTextUnconscious: 
+    wrongText: "Un enfant en bas \xE2ge"
+  - id: etat
+    label: "\xC9tat"
+    correctText: "S'est \xE9touff\xE9, l'objet est sorti ; conscient, il respire mais reste affaibli"
+    correctTextUnconscious: "S'est \xE9touff\xE9, l'objet est sorti ; a perdu connaissance mais respire"
+    wrongText: Il va bien, il n'a besoin de rien
+  - id: gestes
+    label: "Gestes effectu\xE9s"
+    correctText: "5 claques dans le dos puis compressions abdominales, objet expuls\xE9"
+    correctTextUnconscious: 
+    wrongText: "Je lui ai donn\xE9 un verre d'eau"

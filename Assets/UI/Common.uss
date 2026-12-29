@@ -1,0 +1,73 @@
+/* Thème commun SafeGestures : palette médicale sobre, lisible en 1920×1080. */
+:root {
+    --sg-bg: rgba(9, 22, 40, 0.9);
+    --sg-panel: rgba(16, 36, 62, 0.94);
+    --sg-border: rgba(120, 170, 220, 0.22);
+    --sg-text: rgb(241, 245, 249);
+    --sg-muted: rgb(168, 184, 204);
+    --sg-accent: rgb(244, 197, 66);
+    --sg-success: rgb(42, 157, 143);
+    --sg-warning: rgb(240, 150, 40);
+    --sg-error: rgb(230, 57, 70);
+    color: var(--sg-text);
+    font-size: 18px;
+}
+
+.h1 { font-size: 34px; -unity-font-style: bold; margin-bottom: 12px; }
+.h2 { font-size: 22px; -unity-font-style: bold; margin-bottom: 6px; }
+.muted { color: var(--sg-muted); }
+.hidden { display: none; }
+
+.panel {
+    background-color: var(--sg-panel);
+    border-width: 1px;
+    border-color: var(--sg-border);
+    border-radius: 16px;
+    padding: 16px 20px;
+}
+
+Label { white-space: normal; }
+
+Button, .button {
+    background-color: rgb(32, 62, 96);
+    border-color: var(--sg-border);
+    border-width: 1px;
+    border-radius: 12px;
+    color: var(--sg-text);
+    font-size: 19px;
+    -unity-font-style: bold;
+    padding: 8px 14px;
+    margin: 4px;
+    transition-duration: 0.12s;
+}
+Button:hover { background-color: rgb(44, 82, 124); }
+Button:focus { border-color: var(--sg-accent); border-width: 2px; }
+Button:disabled { opacity: 0.45; }
+.button--primary { background-color: rgb(42, 157, 143); }
+.button--primary:hover { background-color: rgb(52, 184, 168); }
+
+.bar-bg {
+    height: 14px;
+    flex-grow: 1;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    overflow: hidden;
+}
+.bar-fill { height: 100%; width: 0; background-color: var(--sg-success); border-radius: 7px; }
+.bar-fill--mid { background-color: var(--sg-warning); }
+.bar-fill--low { background-color: var(--sg-error); }
+
+.message { padding: 8px 14px; margin-top: 6px; border-radius: 8px; background-color: var(--sg-panel); border-left-width: 6px; font-size: 20px; }
+.message--info { border-left-color: var(--sg-accent); }
+.message--success { border-left-color: var(--sg-success); }
+.message--warning { border-left-color: var(--sg-warning); background-color: rgba(90, 56, 12, 0.92); }
+.message--error { border-left-color: var(--sg-error); background-color: rgba(96, 18, 18, 0.94); -unity-font-style: bold; }
+
+.boot-root { padding: 80px; background-color: rgb(8, 12, 18); flex-grow: 1; }
+
+.overlay {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center; justify-content: center;
+}
+.dialog { width: 520px; align-items: stretch; }

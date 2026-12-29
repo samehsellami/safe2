@@ -1,0 +1,17 @@
+.world-root { width: 1024px; height: 640px; justify-content: flex-end; align-items: center; }
+.world-panel { width: 980px; background-color: rgba(12, 22, 34, 0.9); border-radius: 18px; border-width: 3px; border-color: rgba(46, 160, 220, 0.85); padding: 20px 28px; }
+.world-title { font-size: 40px; -unity-font-style: bold; color: rgb(235, 241, 246); }
+.world-body { font-size: 27px; color: rgb(220, 230, 238); white-space: normal; }
+.world-gestures { margin-top: 12px; }
+.world-counters { font-size: 30px; -unity-font-style: bold; color: rgb(235, 241, 246); }
+.world-quality { margin-top: 6px; height: 24px; background-color: rgba(255, 255, 255, 0.15); border-radius: 12px; overflow: hidden; }
+.world-quality-fill { height: 100%; width: 0; background-color: rgb(46, 178, 112); }
+.world-quality-fill--mid { background-color: rgb(220, 150, 40); }
+.world-quality-fill--low { background-color: rgb(200, 50, 50); }
+.world-feedback { margin-top: 12px; font-size: 30px; -unity-font-style: bold; padding: 10px 18px; border-radius: 12px; color: white; white-space: normal; background-color: rgb(28, 120, 170); }
+.world-feedback--info { background-color: rgb(28, 120, 170); }
+.world-feedback--success { background-color: rgb(30, 140, 85); }
+.world-feedback--warning { background-color: rgb(196, 118, 20); }
+.world-feedback--error { background-color: rgb(190, 40, 40); }
+.world-progress { margin-top: 12px; height: 22px; background-color: rgba(255, 255, 255, 0.15); border-radius: 11px; overflow: hidden; }
+.world-progress-fill { height: 100%; width: 0; background-color: rgb(46, 178, 112); }

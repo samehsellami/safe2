@@ -1,0 +1,24 @@
+{
+    "name": "SafeGestures.Editor",
+    "rootNamespace": "SafeGestures.Editor",
+    "references": [
+        "SafeGestures.Runtime",
+        "Unity.InputSystem",
+        "Unity.Cinemachine",
+        "Unity.Timeline",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

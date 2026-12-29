@@ -1,0 +1,12 @@
+{
+  "scormEnabled": true,
+  "xapiEnabled": false,
+  "xapiEndpoint": "",
+  "xapiUsername": "",
+  "xapiPassword": "",
+  "activityIdBase": "https://safegestures.example/activities",
+  "accountHomePage": "https://lms.example",
+  "extensionBase": "https://safegestures.example/xapi/extensions",
+  "platform": "SafeGestures PC (Windows)",
+  "language": "fr-FR"
+}

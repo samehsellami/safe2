@@ -1,0 +1,11 @@
+.posttest-root { flex-grow: 1; align-items: center; justify-content: center; }
+.quiz-panel, .result-panel { width: 1000px; }
+.question-counter { color: var(--sg-muted); font-size: 18px; }
+.question-prompt { font-size: 26px; -unity-font-style: bold; margin: 14px 0 18px 0; }
+.answers-group RadioButton { margin: 6px 0; font-size: 22px; }
+.answers-group RadioButton Label { white-space: normal; }
+.quiz-warning { color: var(--sg-warning); min-height: 26px; }
+.quiz-nav { flex-direction: row; justify-content: flex-end; margin-top: 16px; }
+.result-score { font-size: 40px; -unity-font-style: bold; }
+.result-status { font-size: 22px; margin: 12px 0; }
+.result-files { color: var(--sg-muted); font-size: 16px; }

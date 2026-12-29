@@ -1,0 +1,134 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Common.uss" />
+    <Style src="Accueil.uss" />
+    <ui:VisualElement name="welcome-root" class="welcome">
+        <ui:VisualElement class="welcome__page">
+
+            <!-- En-tête -->
+            <ui:VisualElement class="header">
+                <ui:VisualElement class="logo">
+                    <ui:VisualElement class="logo__bar logo__bar--v" />
+                    <ui:VisualElement class="logo__bar logo__bar--h" />
+                </ui:VisualElement>
+                <ui:VisualElement class="header__text">
+                    <ui:Label text="Bienvenue dans SafeGestures" class="header__title" />
+                    <ui:Label text="Votre guide interactif des gestes de premiers secours  •  PSC1 / SST" class="header__subtitle" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Présentation et identification -->
+            <ui:VisualElement class="card intro">
+                <ui:Label text="Apprenez, pas à pas, à secourir une personne qui s'étouffe : évaluer, reconnaître, désobstruer, alerter et surveiller. Le guide vous dit à chaque instant quoi faire, et une flèche jaune vous montre où cliquer." class="intro__text" />
+                <ui:VisualElement class="intro__row">
+                    <ui:TextField name="learner-name-field" label="Votre nom" class="field" />
+                    <ui:TextField name="learner-id-field" label="Identifiant (facultatif)" class="field field--small" />
+                    <ui:Label name="last-result" class="last-result" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Trois parcours -->
+            <ui:VisualElement class="choices">
+                <ui:VisualElement class="card choice">
+                    <ui:Label text="1" class="choice__badge" />
+                    <ui:Label text="Prise en main" class="choice__title" />
+                    <ui:Label text="Découvrez les commandes : se déplacer, viser, agir, téléphoner. Environ 5 minutes, non évalué." class="choice__text" />
+                    <ui:Button name="tutorial-button" text="Commencer" class="btn btn--secondary choice__button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="card choice choice--main">
+                    <ui:Label text="2" class="choice__badge choice__badge--main" />
+                    <ui:Label text="Mise en situation" class="choice__title" />
+                    <ui:Label text="Étouffement d'un adulte, de la toux à l'arrivée des secours. Résultat sur 100 et bilan détaillé." class="choice__text" />
+                    <ui:Button name="scenario-button" text="Commencer  (Entrée)" class="btn btn--primary choice__button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="card choice">
+                    <ui:Label text="3" class="choice__badge" />
+                    <ui:Label text="Fiche mémo" class="choice__title" />
+                    <ui:Label text="Revoyez les gestes clés : obstruction partielle, totale, alerte et surveillance." class="choice__text" />
+                    <ui:Button name="memo-button" text="Ouvrir la fiche" class="btn btn--secondary choice__button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Réglages -->
+            <ui:VisualElement class="card settings">
+                <ui:Label text="Réglages" class="settings__title" />
+                <ui:Button name="guided-button" class="btn pill" />
+                <ui:Button name="voice-button" class="btn pill" />
+                <ui:Button name="series-button" class="btn pill" />
+                <ui:VisualElement class="settings__group">
+                    <ui:Label text="Taille du texte" class="settings__label" />
+                    <ui:Button name="text-smaller" text="A-" class="btn btn--secondary btn--square" />
+                    <ui:Label name="text-size" class="settings__value" />
+                    <ui:Button name="text-bigger" text="A+" class="btn btn--secondary btn--square" />
+                </ui:VisualElement>
+                <ui:VisualElement class="spacer" />
+                <ui:Button name="devices-button" text="Manette et micro" class="btn btn--ghost" />
+                <ui:Button name="credits-button" text="Crédits" class="btn btn--ghost" />
+                <ui:Button name="quit-button" text="Quitter" class="btn btn--ghost" />
+            </ui:VisualElement>
+
+            <ui:Label text="Ce guide complète, sans la remplacer, une formation certifiante PSC1 / SST en présentiel." class="footnote" />
+        </ui:VisualElement>
+
+        <!-- Fiche mémo -->
+        <ui:VisualElement name="memo-panel" class="overlay">
+            <ui:VisualElement class="overlay__box overlay__box--wide">
+                <ui:Label text="Fiche mémo — Étouffement de l'adulte" class="overlay__title" />
+                <ui:ScrollView class="memo__scroll">
+                    <ui:VisualElement class="memo memo--green">
+                        <ui:Label text="1. Obstruction PARTIELLE — elle tousse, parle, respire" class="memo__title" />
+                        <ui:Label text="• Ne pas frapper, ne pas comprimer : la toux est le meilleur moyen d'expulser l'objet.&#10;• Encourager à tousser, rester près d'elle, surveiller." class="memo__text" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="memo memo--red">
+                        <ui:Label text="2. Obstruction TOTALE — ne peut plus parler, tousser ni respirer" class="memo__title" />
+                        <ui:Label text="• Se placer derrière, la pencher en avant.&#10;• Jusqu'à 5 claques vigoureuses entre les omoplates, avec le talon de la main.&#10;• Si inefficace : jusqu'à 5 compressions abdominales (poing au-dessus du nombril, tirer vers soi et vers le haut).&#10;• Alterner 5 / 5 jusqu'à l'expulsion." class="memo__text" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="memo memo--yellow">
+                        <ui:Label text="3. ALERTER — 15 (SAMU) ou 112" class="memo__title" />
+                        <ui:Label text="• Message : lieu exact, victime (âge), état, gestes réalisés.&#10;• Ne raccrochez que lorsque le régulateur vous le dit." class="memo__text" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="memo memo--blue">
+                        <ui:Label text="4. SURVEILLER — jusqu'à l'arrivée des secours" class="memo__title" />
+                        <ui:Label text="• Vérifier la respiration, parler à la victime, la rassurer, l'installer confortablement.&#10;• Si elle perd connaissance : alerter à nouveau et débuter la RCP." class="memo__text" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:VisualElement class="overlay__actions">
+                    <ui:Button name="memo-listen" text="Écouter la fiche" class="btn btn--secondary" />
+                    <ui:Button name="memo-close" text="Fermer  (Échap)" class="btn btn--primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Manette et micro -->
+        <ui:VisualElement name="devices-panel" class="overlay">
+            <ui:VisualElement class="overlay__box">
+                <ui:Label text="Manette et micro" class="overlay__title" />
+                <ui:Label name="status-gamepad" class="status" />
+                <ui:Label name="status-voice" class="status" />
+                <ui:Toggle name="voice-fallback-toggle" label="Utiliser le menu vocal (sans micro)" class="toggle" />
+                <ui:Button name="haptic-test-button" text="Tester la vibration de la manette" class="btn btn--secondary" />
+                <ui:VisualElement name="haptic-panel" class="haptic">
+                    <ui:Label text="Vous devez ressentir une claque (choc bref) puis une compression (poussée longue). Les avez-vous senties ?" class="memo__text" />
+                    <ui:Slider name="haptic-gain-slider" label="Intensité" low-value="0.2" high-value="1.5" value="1" />
+                    <ui:VisualElement class="overlay__actions">
+                        <ui:Button name="haptic-yes-button" text="Oui" class="btn btn--primary" />
+                        <ui:Button name="haptic-no-button" text="Non (retours visuels)" class="btn btn--secondary" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="overlay__actions">
+                    <ui:Button name="devices-close" text="Fermer" class="btn btn--primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Crédits -->
+        <ui:VisualElement name="credits-panel" class="overlay">
+            <ui:VisualElement class="overlay__box">
+                <ui:Label text="Crédits et licences" class="overlay__title" />
+                <ui:Label text="Environnement hospitalier : « Free Modular 3D hospital environment » — MadDuck (maddgameart).&#10;Personnages et animations : Adobe Mixamo.&#10;Main réaliste : modèle CGTrader (auteur et licence : voir README_LICENSES.md).&#10;Contenus pédagogiques : référentiels PSC1 / SST." class="memo__text" />
+                <ui:VisualElement class="overlay__actions">
+                    <ui:Button name="credits-close" text="Fermer" class="btn btn--primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

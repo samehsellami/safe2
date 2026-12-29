@@ -1,0 +1,134 @@
+/* Écran « Bienvenue dans SafeGestures » — palette premiers secours (bleu nuit, rouge croix, vert action, jaune guide). */
+
+.welcome {
+    flex-grow: 1;
+    background-color: rgb(9, 22, 40);
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome__page {
+    width: 88%;
+    max-width: 1500px;
+}
+
+/* En-tête */
+.header { flex-direction: row; align-items: center; margin-bottom: 22px; }
+.logo { width: 84px; height: 84px; margin-right: 26px; }
+.logo__bar { position: absolute; background-color: rgb(230, 57, 70); border-radius: 8px; }
+.logo__bar--v { left: 28px; top: 0; width: 28px; height: 84px; }
+.logo__bar--h { left: 0; top: 28px; width: 84px; height: 28px; }
+.header__title { font-size: 54px; -unity-font-style: bold; color: rgb(241, 245, 249); }
+.header__subtitle { font-size: 21px; color: rgb(168, 184, 204); margin-top: 2px; }
+
+/* Cartes */
+.card {
+    background-color: rgb(16, 36, 62);
+    border-radius: 18px;
+    border-width: 1px;
+    border-color: rgba(120, 170, 220, 0.18);
+    padding: 22px 26px;
+}
+
+.intro { margin-bottom: 20px; }
+.intro__text { font-size: 22px; color: rgb(226, 234, 242); margin-bottom: 14px; }
+.intro__row { flex-direction: row; align-items: center; }
+.last-result { flex-grow: 1; -unity-text-align: middle-right; font-size: 20px; color: rgb(244, 197, 66); }
+
+/* Champs de saisie */
+.field { width: 420px; margin: 0 18px 0 0; }
+.field--small { width: 330px; }
+.field > Label { font-size: 18px; color: rgb(168, 184, 204); min-width: 0; margin-right: 10px; -unity-font-style: bold; }
+.field .unity-text-field__input {
+    background-color: rgb(8, 18, 32);
+    border-color: rgba(120, 170, 220, 0.35);
+    border-width: 1px;
+    border-radius: 10px;
+    color: rgb(241, 245, 249);
+    font-size: 21px;
+    padding: 8px 12px;
+}
+.field:focus .unity-text-field__input { border-color: rgb(244, 197, 66); }
+
+/* Choix de parcours */
+.choices { flex-direction: row; justify-content: space-between; margin-bottom: 20px; }
+.choice { width: 32.4%; min-height: 270px; }
+.choice--main { border-color: rgb(42, 157, 143); border-width: 2px; background-color: rgb(18, 46, 70); }
+.choice__badge {
+    position: absolute; right: 22px; top: 20px;
+    width: 40px; height: 40px; border-radius: 20px;
+    background-color: rgb(32, 62, 96); color: rgb(241, 245, 249);
+    -unity-text-align: middle-center; font-size: 20px; -unity-font-style: bold;
+}
+.choice__badge--main { background-color: rgb(230, 57, 70); }
+.choice__title { font-size: 31px; -unity-font-style: bold; color: rgb(241, 245, 249); margin-bottom: 10px; margin-right: 50px; }
+.choice__text { font-size: 20px; color: rgb(190, 204, 220); flex-grow: 1; }
+.choice__button { margin: 16px 0 0 0; }
+
+/* Boutons */
+.btn {
+    border-width: 0;
+    border-radius: 12px;
+    font-size: 21px;
+    -unity-font-style: bold;
+    padding: 12px 22px;
+    margin: 4px;
+    color: rgb(255, 255, 255);
+    transition-duration: 0.12s;
+    transition-property: background-color, scale;
+}
+.btn:hover { scale: 1.02 1.02; }
+.btn:focus { border-width: 2px; border-color: rgb(244, 197, 66); }
+.btn--primary { background-color: rgb(42, 157, 143); }
+.btn--primary:hover { background-color: rgb(52, 184, 168); }
+.btn--secondary { background-color: rgb(32, 62, 96); }
+.btn--secondary:hover { background-color: rgb(44, 82, 124); }
+.btn--ghost { background-color: rgba(0, 0, 0, 0); color: rgb(168, 184, 204); -unity-font-style: normal; font-size: 18px; }
+.btn--ghost:hover { color: rgb(241, 245, 249); background-color: rgba(255, 255, 255, 0.06); }
+.btn--square { width: 52px; padding: 10px 0; }
+
+/* Réglages */
+.settings { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px 22px; }
+.settings__title { font-size: 21px; -unity-font-style: bold; color: rgb(244, 197, 66); margin-right: 16px; }
+.settings__group { flex-direction: row; align-items: center; margin-left: 14px; }
+.settings__label { font-size: 19px; color: rgb(190, 204, 220); margin-right: 6px; }
+.settings__value { font-size: 19px; color: rgb(241, 245, 249); width: 64px; -unity-text-align: middle-center; }
+.pill { border-radius: 22px; padding: 10px 20px; font-size: 19px; background-color: rgb(32, 62, 96); }
+.pill--on { background-color: rgb(42, 157, 143); }
+.pill--on:hover { background-color: rgb(52, 184, 168); }
+.spacer { flex-grow: 1; }
+
+.footnote { margin-top: 14px; font-size: 16px; color: rgb(120, 140, 165); -unity-text-align: middle-center; }
+
+/* Fenêtres superposées */
+.overlay {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(4, 10, 20, 0.88);
+    align-items: center; justify-content: center;
+    display: none;
+}
+.overlay--open { display: flex; }
+.overlay__box {
+    width: 760px; max-height: 92%;
+    background-color: rgb(16, 36, 62);
+    border-radius: 20px; padding: 28px 32px;
+    border-width: 1px; border-color: rgba(120, 170, 220, 0.25);
+}
+.overlay__box--wide { width: 1180px; }
+.overlay__title { font-size: 36px; -unity-font-style: bold; color: rgb(241, 245, 249); margin-bottom: 16px; }
+.overlay__actions { flex-direction: row; justify-content: flex-end; margin-top: 16px; }
+
+.memo__scroll { flex-shrink: 1; }
+.memo { border-radius: 14px; background-color: rgb(12, 28, 50); padding: 14px 18px; margin-bottom: 12px; border-left-width: 8px; }
+.memo--green { border-left-color: rgb(42, 157, 143); }
+.memo--red { border-left-color: rgb(230, 57, 70); }
+.memo--yellow { border-left-color: rgb(244, 197, 66); }
+.memo--blue { border-left-color: rgb(90, 160, 230); }
+.memo__title { font-size: 23px; -unity-font-style: bold; color: rgb(241, 245, 249); margin-bottom: 6px; }
+.memo__text { font-size: 20px; color: rgb(205, 216, 228); }
+
+.status { font-size: 19px; color: rgb(205, 216, 228); margin-bottom: 6px; }
+.toggle { margin: 8px 0; }
+.toggle > Label { font-size: 19px; color: rgb(205, 216, 228); }
+.haptic { margin-top: 10px; padding: 14px; border-radius: 12px; background-color: rgb(12, 28, 50); display: none; }
+.haptic--open { display: flex; }

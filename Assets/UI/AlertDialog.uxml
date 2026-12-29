@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Common.uss" />
+    <Style src="AlertDialog.uss" />
+    <ui:VisualElement name="phone-root" class="phone-root">
+        <ui:VisualElement class="phone-header">
+            <ui:Label name="header-title" class="phone-title" text="Appel d'urgence" />
+            <ui:Button name="close-button" class="close-button" text="X" />
+        </ui:VisualElement>
+        <ui:VisualElement name="dial-view">
+            <ui:Button name="btn-15" class="dial-button" text="15 — SAMU" />
+            <ui:Button name="btn-112" class="dial-button" text="112 — Urgences (UE)" />
+            <ui:Label class="dial-hint" text="Clic, touches 1 / 2, ou voix : « Appelle le quinze »" />
+        </ui:VisualElement>
+        <ui:VisualElement name="message-view">
+            <ui:Label name="message-prompt" class="message-prompt" />
+            <ui:ScrollView name="items-scroll">
+                <ui:VisualElement name="items-list" />
+            </ui:ScrollView>
+            <ui:Button name="finish-button" class="finish-button" text="Terminer le message" />
+        </ui:VisualElement>
+        <ui:VisualElement name="call-view">
+            <ui:Label name="regulator-text" class="regulator-text" />
+            <ui:Label name="call-status" class="call-status" />
+            <ui:Button name="hangup-button" class="hangup-button" text="Raccrocher" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
