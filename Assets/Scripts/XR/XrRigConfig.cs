@@ -16,5 +16,10 @@ namespace SafeGestures.XR
         public GameObject simulator;
         [Tooltip("Toujours ajouter le simulateur, même si un casque est détecté.")]
         public bool alwaysSimulate;
+        [Tooltip("Active la simulation XR en lançant S03 directement dans Unity Editor.")]
+        public bool previewScenarioInEditor = true;
+        [Tooltip("Modèles riggés de remplacement quand les manettes sont suivies plutôt que les mains.")]
+        public GameObject leftControllerHand;
+        public GameObject rightControllerHand;
     }
 }

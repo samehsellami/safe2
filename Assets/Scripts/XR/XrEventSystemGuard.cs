@@ -11,10 +11,22 @@ namespace SafeGestures.XR
     /// </summary>
     public static class XrEventSystemGuard
     {
+        // XRUIInputModule recherche un EventSystem dès son activation.
+        // Désactiver les modules concurrents avant de créer le rig.
+        public static GameObject CreateOrigin(GameObject prefab, Vector3 position, Quaternion rotation)
+        {
+            foreach (var es in Object.FindObjectsByType<EventSystem>())
+                foreach (var module in es.GetComponents<BaseInputModule>())
+                    if (!(module is XRUIInputModule)) module.enabled = false;
+            var rig = Object.Instantiate(prefab, position, rotation);
+            KeepSingle(rig);
+            return rig;
+        }
+
         public static void KeepSingle(GameObject xrRoot)
         {
             var all = Object.FindObjectsByType<EventSystem>();
-            if (all.Length <= 1) return;
+            if (all.Length == 0) return;
 
             EventSystem keep = null;
             foreach (var es in all)
@@ -26,8 +38,11 @@ namespace SafeGestures.XR
 
             foreach (var es in all)
                 if (es != keep) es.gameObject.SetActive(false);
-            if (keep.GetComponent<XRUIInputModule>() == null && keep.GetComponent<BaseInputModule>() == null)
-                keep.gameObject.AddComponent<XRUIInputModule>();
+            var xr = keep.GetComponent<XRUIInputModule>();
+            if (!xr) xr = keep.gameObject.AddComponent<XRUIInputModule>();
+            foreach (var module in keep.GetComponents<BaseInputModule>())
+                if (module != xr) module.enabled = false;
+            xr.enabled = true;
             EventSystem.current = keep;
         }
     }
